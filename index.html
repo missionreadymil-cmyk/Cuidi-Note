@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuidi Note</title>
-<meta name="claude:search" content="A bilingual English and Spanish health companion app that runs in the browser. You check off daily, weekly or as-needed medications, track a refill countdown, quick-log symptoms, severity and mood, and track preventive check-ups with calendar exports. It builds a doctor visit summary with charts and a questions checklist that downloads as a PDF. Calm teal and coral, big buttons, like a medication tracker and symptom journal.">
+<meta name="claude:search" content="A bilingual English and Spanish health companion app that runs in the browser. You check off daily, weekly or as-needed medications, track a refill countdown, quick-log symptoms, severity and mood, and track preventive check-ups with calendar exports. It builds a doctor visit summary with charts and a questions checklist that downloads as a PDF. It keeps an easy-to-read list of current and stopped medicines with photos. Calm teal and coral, big buttons, like a medication tracker and symptom journal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +85,9 @@ dialog::backdrop{background:#0008}
 dialog form{padding:20px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
 .check{display:flex;gap:10px;align-items:center;font-weight:600}.check input{width:24px;height:24px;min-height:0}
+.mrow{display:flex;gap:14px;align-items:flex-start}.thumb{width:84px;height:84px;object-fit:cover;border-radius:14px;flex:none;border:2px solid var(--line)}
+.facts{margin-top:6px}.facts div{padding:2px 0}.big .mcard h3{font-size:28px}.big .facts{font-size:21px}.big .thumb{width:120px;height:120px}
+.seg button[aria-pressed=true],[data-act=bigList][aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 </style>
@@ -118,7 +121,7 @@ questions:'Questions to ask',add_q:'Add',q_ph:'e.g. Could my sleep be affecting 
 pr_title:'Privacy & data',pr_body:'Everything you enter stays in this browser on this device. Nothing is sent to a server. Calendar events you add are copied into the calendar app you choose.',lang:'App language',
 backup:'Download a backup (.json)',restore:'Restore from a backup',restored:'Backup restored',bad_file:'That file couldn’t be read.',erase:'Erase all my data',erase_sure:'This removes every medication, entry and check-up from this device. It can’t be undone.',erase_yes:'Yes, erase everything',erased:'All data erased',
 no_store:'This browser isn’t keeping your data between visits. Download a backup to keep it safe.',no_dl:'Saving files isn’t available in this view. Try opening the app in a browser.',declined:'Not saved.',dl_ok:'File ready',loading:'Preparing…',pdf_fail:'The PDF tool didn’t load. Try “Copy as text” instead.',
-coming:'Coming next: Care Circles for family, with Full, Accountability and Emergency access.'
+nav_medicines:'Medicines',my_meds:'My medicines',my_meds_sub:'Everything you take, in one place, so you never have to remember names. Show this screen at the pharmacy or the doctor’s office.',f_for:'What it’s for',f_prescriber:'Prescribed by',f_since:'Started',f_looks:'What it looks like (e.g. small white round pill)',f_photo:'Photo of the pill or bottle (optional)',remove_photo:'Remove photo',for_x:'For {x}',by_x:'Prescribed by {x}',since_x:'Since {d}',stop:'I stopped taking this',restart:'I’m taking it again',stopped_on:'Stopped {d}',f_stop_reason:'Why did you stop? (optional)',copy_list:'Copy my list',big_view:'Larger text',current_meds:'Current medicines',past_meds:'Medicines I’ve stopped',no_active:'No medicines listed yet. Add the first one, even if all you know is what it looks like.',coming:'Coming next: Care Circles for family, with Full, Accountability and Emergency access.'
 },es:{
 tagline:'Tu compañero de cuidado tranquilo',nav_today:'Hoy',nav_journal:'Diario',nav_checkups:'Chequeos',nav_summary:'Visita médica',nav_privacy:'Privacidad y datos',
 hello_m:'Buenos días',hello_a:'Buenas tardes',hello_e:'Buenas noches',welcome_back:'Qué bueno verte. ¿Listo para registrar hoy?',hero_sub:'Un toque es suficiente. Registra lo que puedas, cuando puedas.',
@@ -142,12 +145,14 @@ questions:'Preguntas para el médico',add_q:'Agregar',q_ph:'ej. ¿Mi sueño podr
 pr_title:'Privacidad y datos',pr_body:'Todo lo que escribes se queda en este navegador, en este dispositivo. Nada se envía a un servidor. Los eventos que agregas se copian a la app de calendario que elijas.',lang:'Idioma de la app',
 backup:'Descargar respaldo (.json)',restore:'Restaurar un respaldo',restored:'Respaldo restaurado',bad_file:'No se pudo leer ese archivo.',erase:'Borrar todos mis datos',erase_sure:'Esto elimina todos los medicamentos, registros y chequeos de este dispositivo. No se puede deshacer.',erase_yes:'Sí, borrar todo',erased:'Datos borrados',
 no_store:'Este navegador no está guardando tus datos entre visitas. Descarga un respaldo para protegerlos.',no_dl:'Guardar archivos no está disponible en esta vista. Abre la app en un navegador.',declined:'No se guardó.',dl_ok:'Archivo listo',loading:'Preparando…',pdf_fail:'No cargó la herramienta de PDF. Usa “Copiar como texto”.',
-coming:'Próximamente: Círculos de Cuidado para la familia, con acceso Completo, de Apoyo y de Emergencia.'
+nav_medicines:'Medicamentos',my_meds:'Mis medicamentos',my_meds_sub:'Todo lo que tomas en un solo lugar, para no tener que recordar nombres. Muestra esta pantalla en la farmacia o en el consultorio.',f_for:'Para qué es',f_prescriber:'Recetado por',f_since:'Desde',f_looks:'Cómo se ve (ej. pastilla blanca, pequeña y redonda)',f_photo:'Foto de la pastilla o el frasco (opcional)',remove_photo:'Quitar foto',for_x:'Para {x}',by_x:'Recetado por {x}',since_x:'Desde el {d}',stop:'Dejé de tomarlo',restart:'Lo estoy tomando otra vez',stopped_on:'Lo dejé el {d}',f_stop_reason:'¿Por qué lo dejaste? (opcional)',copy_list:'Copiar mi lista',big_view:'Letra más grande',current_meds:'Medicamentos actuales',past_meds:'Medicamentos que dejé',no_active:'Aún no hay medicamentos. Agrega el primero, aunque solo sepas cómo se ve.',coming:'Próximamente: Círculos de Cuidado para la familia, con acceso Completo, de Apoyo y de Emergencia.'
 }};
 const SYMS=['headache','fatigue','pain','nausea','dizzy','anxiety','breath','stomach','insomnia'];
 const TAGS=['poorsleep','goodsleep','stress','weather','exercise','travel','meal','cycle'];
 const TPL=[['physical',12],['blood',12],['dental',6],['vision',12],['mental',6],['special',12]];
-const VIEWS=['today','journal','checkups','summary','privacy'];
+const COMMON=['Acetaminophen','Albuterol','Amlodipine','Amoxicillin','Apixaban','Atorvastatin','Bupropion','Carvedilol','Cetirizine','Citalopram','Clopidogrel','Duloxetine','Escitalopram','Fluoxetine','Fluticasone','Furosemide','Gabapentin','Hydrochlorothiazide','Ibuprofen','Insulin glargine','Levothyroxine','Lisinopril','Loratadine','Losartan','Meloxicam','Metformin','Metoprolol','Montelukast','Naproxen','Omeprazole','Pantoprazole','Prednisone','Propranolol','Rosuvastatin','Sertraline','Simvastatin','Sumatriptan','Tamsulosin','Trazodone','Vitamin D','Warfarin'];
+const active=m=>!m.stopped;
+const VIEWS=['today','medicines','journal','checkups','summary','privacy'];
 
 const $=i=>document.getElementById(i);
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -169,9 +174,10 @@ function blank(lang='en'){return{lang,rlang:lang,range:30,meds:[],doses:[],logs:
 function sample(){
  const td=today(),s=blank();s.sample=true;
  s.meds=[
- {id:'m1',name:'Lisinopril',dose:'10 mg',freq:'daily',times:1,perDose:1,stock:6,pharmacy:'Main Street Pharmacy',phone:'(555) 010-2030',rx:'448812',notes:'Take in the morning',critical:true,start:addDays(td,-60)},
- {id:'m2',name:'Metformin',dose:'500 mg',freq:'daily',times:2,perDose:1,stock:46,pharmacy:'Main Street Pharmacy',phone:'(555) 010-2030',rx:'448907',notes:'Take with meals',critical:false,start:addDays(td,-60)},
- {id:'m3',name:'Ibuprofen',dose:'200 mg',freq:'prn',times:1,perDose:1,stock:24,pharmacy:'',phone:'',rx:'',notes:'Take with food',critical:false,start:addDays(td,-60)}];
+ {id:'m1',name:'Lisinopril',dose:'10 mg',freq:'daily',times:1,perDose:1,stock:6,pharmacy:'Main Street Pharmacy',phone:'(555) 010-2030',rx:'448812',notes:'Take in the morning',critical:true,purpose:'blood pressure',prescriber:'Dr. Patel',looks:'Small pink round pill',start:addDays(td,-60)},
+ {id:'m2',name:'Metformin',dose:'500 mg',freq:'daily',times:2,perDose:1,stock:46,pharmacy:'Main Street Pharmacy',phone:'(555) 010-2030',rx:'448907',notes:'Take with meals',critical:false,purpose:'blood sugar',prescriber:'Dr. Patel',looks:'White oval pill',start:addDays(td,-60)},
+ {id:'m3',name:'Ibuprofen',dose:'200 mg',freq:'prn',times:1,perDose:1,stock:24,pharmacy:'',phone:'',rx:'',notes:'Take with food',critical:false,purpose:'headaches',prescriber:'',looks:'Brown round tablet',start:addDays(td,-60)},
+ {id:'m4',name:'Naproxen',dose:'220 mg',freq:'prn',times:1,perDose:1,stock:0,pharmacy:'',phone:'',rx:'',notes:'',critical:false,purpose:'headaches',prescriber:'',looks:'Blue oval pill',start:addDays(td,-200),stopped:addDays(td,-90),stopReason:'Upset stomach'}];
  for(let i=1;i<=40;i++){const d=addDays(td,-i);
   if(i%9)s.doses.push({id:uid(),med:'m1',date:d,slot:0});
   if(i%11)s.doses.push({id:uid(),med:'m2',date:d,slot:0});
@@ -231,12 +237,12 @@ function ckCard(c){const[cls,txt]=ckStatus(c),id=esc(c.id);
 /* ---------- views ---------- */
 function vToday(){
  const h=new Date().getHours(),back=prevSeen&&diff(prevSeen,today())>=3;
- const meds=S.meds.filter(m=>tier(m)).map(m=>`<div class="note">${esc(m.name)}: ${t(tier(m)[0],{n:tier(m)[1]})}</div>`);
+ const meds=S.meds.filter(m=>active(m)&&tier(m)).map(m=>`<div class="note">${esc(m.name)}: ${t(tier(m)[0],{n:tier(m)[1]})}</div>`);
  const cks=S.checkups.filter(c=>!(c.snooze&&c.snooze>today())&&diff(today(),c.next)<=30).map(c=>`<div class="note">${esc(c.title)}: ${ckStatus(c)[1]}</div>`);
  const att=[...meds,...cks];
  return`<section class="hero"><h1>${back?t('welcome_back'):t(h<12?'hello_m':h<18?'hello_a':'hello_e')}</h1><p>${t('hero_sub')}</p><a class="btn pri" href="#journal">${t('quick_log')}</a></section>
  <h2>${t('upcoming')}</h2>${att.length?att.join(''):`<p class="mute">${t('all_good')}</p>`}
- <h2>${t('meds_today')}</h2>${S.meds.length?S.meds.map(medCard).join(''):`<p class="mute">${t('no_meds')}</p>`}
+ <h2>${t('meds_today')}</h2>${S.meds.some(active)?S.meds.filter(active).map(medCard).join(''):`<p class="mute">${t('no_meds')}</p>`}
  <button data-act="medNew">+ ${t('add_med')}</button>`}
 function vJournal(){
  const chips=(list,sel,pre,act)=>list.map(k=>`<button class="chip" aria-pressed="${sel.includes(k)}" data-act="${act}" data-v="${esc(k)}">${esc(lab(S.lang,pre,k))}</button>`).join('');
@@ -252,6 +258,15 @@ function vJournal(){
  <h2>${t('history')}</h2>${logs.length?`<div class="card">${logs.map(l=>`<div class="entry"><div class="medhead"><b>${fmt(l.date)}</b><button class="small" data-act="delLog" data-id="${esc(l.id)}">${t('delete')}</button></div>
  <div>${l.sev?`${t('sev_short')} ${l.sev}/10`:''}${l.mood?' · '+t('mood_'+l.mood):''}</div>
  <div class="mute">${[...l.sym.map(k=>lab(S.lang,'sym_',k)),...l.tags.map(k=>lab(S.lang,'tag_',k))].map(esc).join(' · ')}</div>${l.note?`<div>${esc(l.note)}</div>`:''}</div>`).join('')}</div>`:`<p class="mute">${t('no_logs')}</p>`}`}
+function medLine(m,lang){const L=(k,v)=>tl(lang,k,v);return[`${m.name} ${m.dose||''}`.trim(),[m.purpose&&L('for_x',{x:m.purpose}),tl(lang,m.freq)+(m.freq==='daily'&&m.times>1?` (${m.times}×)`:''),m.notes,m.looks,m.prescriber&&L('by_x',{x:m.prescriber})].filter(Boolean).join(' · ')]}
+function vMeds(){const on=S.meds.filter(active),off=S.meds.filter(m=>m.stopped);
+ const card=m=>{const id=esc(m.id);return`<div class="card mcard"><div class="mrow">${m.photo?`<img class="thumb" src="${esc(m.photo)}" alt="">`:''}<div style="flex:1"><div class="medhead"><h3>${esc(m.name)} <span class="mute">${esc(m.dose)}</span></h3><button class="small" data-act="medEdit" data-id="${id}">${t('edit')}</button></div>
+ <div class="facts">${[m.purpose&&`<b>${t('for_x',{x:esc(m.purpose)})}</b>`,t(m.freq)+(m.freq==='daily'&&m.times>1?` (${m.times}×)`:''),m.notes&&esc(m.notes),m.looks&&esc(m.looks),m.prescriber&&t('by_x',{x:esc(m.prescriber)}),m.start&&t('since_x',{d:fmt(m.start)}),m.pharmacy&&esc(m.pharmacy+(m.phone?' '+m.phone:'')),m.rx&&'Rx '+esc(m.rx),m.stopped&&`<b>${t('stopped_on',{d:fmt(m.stopped)})}</b>${m.stopReason?' · '+esc(m.stopReason):''}`].filter(Boolean).map(x=>`<div>${x}</div>`).join('')}</div></div></div>
+ ${openStop===m.id?`<div class="row" style="margin-top:10px"><input id="stopWhy" placeholder="${t('f_stop_reason')}" style="flex:1;min-width:200px"><button class="small pri" data-act="stopSave" data-id="${id}">${t('save')}</button></div>`:''}
+ <div class="row" style="margin-top:10px">${m.stopped?`<button class="small" data-act="restart" data-id="${id}">${t('restart')}</button>`:`<button class="small" data-act="stopOpen" data-id="${id}">${t('stop')}</button>`}</div></div>`};
+ return`<section class="hero"><h1>${t('my_meds')}</h1><p>${t('my_meds_sub')}</p><div class="row"><button class="pri" data-act="medNew">+ ${t('add_med')}</button><button data-act="copyList">${t('copy_list')}</button><button aria-pressed="${!!S.bigList}" data-act="bigList">${t('big_view')}</button></div></section>
+ <div class="${S.bigList?'big':''}"><h2>${t('current_meds')}</h2>${on.length?on.map(card).join(''):`<p class="mute">${t('no_active')}</p>`}
+ ${off.length?`<h2>${t('past_meds')}</h2>${off.map(card).join('')}`:''}</div>`}
 function vCheckups(){const list=[...S.checkups].sort((a,b)=>a.next<b.next?-1:1);
  return`<h2>${t('nav_checkups')}</h2>${list.length?list.map(ckCard).join(''):`<p class="mute">${t('no_checkups')}</p>`}
  <h2>${t('add_checkup')}</h2><div class="chips">${TPL.map(([k])=>`<button class="chip" data-act="ckAdd" data-v="${k}">+ ${t('tpl_'+k)}</button>`).join('')}</div>`}
@@ -260,7 +275,7 @@ function rdata(){const N=S.range||30,td=today(),st=addDays(td,-N+1);
  const L=S.logs.filter(l=>l.date>=st&&l.date<=td),cnt=(arr)=>{const o={};arr.forEach(k=>o[k]=(o[k]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
  const sevs=L.map(l=>l.sev).filter(Boolean);
  const daily=Array.from({length:N},(_,i)=>{const d=addDays(st,i);return L.filter(l=>l.date===d).reduce((a,l)=>Math.max(a,l.sev||0),0)});
- const adh=S.meds.map(m=>{const s0=m.start&&m.start>st?m.start:st,days=diff(s0,td)+1,taken=S.doses.filter(d=>d.med===m.id&&d.date>=s0&&d.date<=td).length;
+ const adh=S.meds.filter(m=>!m.stopped||m.stopped>=st).map(m=>{const s0=m.start&&m.start>st?m.start:st,days=diff(s0,td)+1,taken=S.doses.filter(d=>d.med===m.id&&d.date>=s0&&d.date<=td).length;
   if(m.freq==='prn')return{m,prn:taken};const exp=m.freq==='daily'?days*(+m.times||1):Math.max(1,Math.ceil(days/7));return{m,taken:Math.min(taken,exp),exp,pct:Math.min(100,Math.round(taken/exp*100))}});
  return{N,st,td,L,sym:cnt(L.flatMap(l=>l.sym)),tag:cnt(L.flatMap(l=>l.tags)),mood:cnt(L.map(l=>l.mood).filter(Boolean).map(String)),avg:sevs.length?(sevs.reduce((a,b)=>a+b,0)/sevs.length).toFixed(1):'–',max:sevs.length?Math.max(...sevs):'–',daily,adh}}
 function vSummary(){const R=rdata(),mx=R.sym[0]?R.sym[0][1]:1;
@@ -274,6 +289,7 @@ function vSummary(){const R=rdata(),mx=R.sym[0]?R.sym[0][1]:1;
  ${R.L.length?`<h2>${t('sym_freq')}</h2><div class="card">${R.sym.map(([k,n])=>`<div class="bar"><span>${esc(lab(S.lang,'sym_',k))}</span><div class="track"><i style="width:${n/mx*100}%"></i></div><span>${t('times_n',{n})}</span></div>`).join('')||t('none')}</div>
  <h2>${t('sev_time')}</h2><div class="card"><div class="spark">${R.daily.map(v=>`<i style="height:${v*10}%"></i>`).join('')}</div><div class="ends"><span>${fmt(R.st)}</span><span>${fmt(R.td)}</span></div></div>
  <h2>${t('triggers')}</h2><div class="chips">${R.tag.map(([k,n])=>`<span class="chip btn">${esc(lab(S.lang,'tag_',k))} · ${n}</span>`).join('')||t('none')}</div>`:`<p class="mute">${t('no_data')}</p>`}
+ <h2>${t('current_meds')}</h2><div class="card">${S.meds.filter(active).map(m=>{const[a,b]=medLine(m,S.lang);return`<div class="entry"><b>${esc(a)}</b><div class="mute">${esc(b)}</div></div>`}).join('')||t('none')}</div>
  <h2>${t('adherence')}</h2><div class="card">${R.adh.map(a=>a.prn!=null?`<div class="bar"><span>${esc(a.m.name)}</span><span class="mute">${t('prn_used',{n:a.prn})}</span><span></span></div>`:`<div class="bar"><span>${esc(a.m.name)}</span><div class="track"><i style="width:${a.pct}%"></i></div><span>${a.pct}%</span></div>`).join('')||t('none')}</div>
  <h2>${t('questions')}</h2><div class="card">${S.questions.map(q=>`<div class="q"><input type="checkbox" aria-label="${esc(q.text)}" ${q.done?'checked':''} data-act="qTog" data-id="${esc(q.id)}"><span>${esc(q.text)}</span><button data-act="qDel" data-id="${esc(q.id)}">${t('delete')}</button></div>`).join('')}
  <div class="row" style="margin-top:10px"><input id="qIn" placeholder="${t('q_ph')}" style="flex:1;min-width:200px"><button class="small pri" data-act="qAdd">${t('add_q')}</button></div></div>`}
@@ -289,17 +305,19 @@ function render(){
  $('l-en').setAttribute('aria-pressed',S.lang==='en');$('l-es').setAttribute('aria-pressed',S.lang==='es');
  $('nav').innerHTML=VIEWS.map(v=>`<a href="#${v}" class="${v===view?'on':''}">${t('nav_'+v)}</a>`).join('');
  const top=(S.sample?`<div class="banner">${t('sample_note')} <button class="small" data-act="clearSample">${t('clear_sample')}</button></div>`:'')+(storeOK?'':`<div class="banner">${t('no_store')}</div>`);
- $('app').innerHTML=top+({today:vToday,journal:vJournal,checkups:vCheckups,summary:vSummary,privacy:vPrivacy}[view])();
+ $('app').innerHTML=top+({today:vToday,medicines:vMeds,journal:vJournal,checkups:vCheckups,summary:vSummary,privacy:vPrivacy}[view])();
  const ri=$('restoreIn');if(ri)ri.onchange=restore;const ni=$('noteIn');if(ni)ni.oninput=e=>draft.note=e.target.value}
 const commit=()=>{save();render()};
 
 /* ---------- dialogs ---------- */
 function field(k,name,val,type='text',extra=''){return`<label for="f-${name}">${t(k)}</label><input id="f-${name}" name="${name}" type="${type}" value="${esc(val??'')}" ${extra}>`}
-function medForm(m){const n=!m;m=m||{name:'',dose:'',freq:'daily',times:1,perDose:1,stock:30,pharmacy:'',phone:'',rx:'',notes:'',critical:false};
- return`<h2 style="margin-top:0">${n?t('add_med'):esc(m.name)}</h2>${field('f_name','name',m.name,'text','required')}
+function medForm(m){const n=!m;m=m||{name:'',dose:'',freq:'daily',times:1,perDose:1,stock:30,pharmacy:'',phone:'',rx:'',notes:'',critical:false,purpose:'',prescriber:'',looks:'',start:today()};
+ return`<h2 style="margin-top:0">${n?t('add_med'):esc(m.name)}</h2>${field('f_name','name',m.name,'text','required list="medlist" autocomplete="off"')}<datalist id="medlist">${COMMON.map(n=>`<option value="${n}">`).join('')}</datalist>${field('f_for','purpose',m.purpose)}
  <div class="two">${field('f_dose','dose',m.dose)}<div><label for="f-freq">${t('f_freq')}</label><select id="f-freq" name="freq">${['daily','weekly','prn'].map(f=>`<option value="${f}" ${m.freq===f?'selected':''}>${t(f)}</option>`).join('')}</select></div>
  ${field('f_times','times',m.times,'number','min="1" max="6" inputmode="numeric"')}${field('f_per','perDose',m.perDose,'number','min="1" inputmode="numeric"')}${field('f_stock','stock',m.stock,'number','min="0" inputmode="numeric"')}${field('f_rx','rx',m.rx)}${field('f_pharm','pharmacy',m.pharmacy)}${field('f_phone','phone',m.phone,'tel')}</div>
- ${field('f_notes','notes',m.notes)}<label class="check"><input type="checkbox" name="critical" ${m.critical?'checked':''}>${t('f_critical')}</label>
+ ${field('f_notes','notes',m.notes)}<div class="two">${field('f_prescriber','prescriber',m.prescriber)}${field('f_since','start',m.start,'date')}</div>${field('f_looks','looks',m.looks)}
+ <label for="f-photo">${t('f_photo')}</label><div class="row"><img id="ph" class="thumb" alt="" ${m.photo?`src="${esc(m.photo)}"`:'style="display:none"'}><input id="f-photo" type="file" accept="image/*" style="flex:1"><button type="button" class="small" data-act="phDel">${t('remove_photo')}</button></div>
+ <label class="check"><input type="checkbox" name="critical" ${m.critical?'checked':''}>${t('f_critical')}</label>
  <div class="row" style="margin-top:18px"><button class="pri" type="submit">${t('save')}</button><button type="button" data-act="dlgClose">${t('cancel')}</button>${n?'':`<button type="button" class="danger" data-act="medDel" data-id="${esc(m.id)}">${t('delete')}</button>`}</div>`}
 function ckForm(c){return`<h2 style="margin-top:0">${esc(c.title)}</h2>${field('f_title','title',c.title,'text','required')}
  <div class="two">${field('f_every','interval',c.interval,'number','min="1" max="60" inputmode="numeric"')}${field('f_last','last',c.last,'date')}${field('f_next','next',c.next,'date')}</div>
@@ -307,11 +325,12 @@ function ckForm(c){return`<h2 style="margin-top:0">${esc(c.title)}</h2>${field('
  <label for="f-before">${t('f_before')}</label><textarea id="f-before" name="before" rows="3">${esc(c.before)}</textarea>
  <label for="f-after">${t('f_after')}</label><textarea id="f-after" name="after" rows="3">${esc(c.after)}</textarea>
  <div class="row" style="margin-top:18px"><button class="pri" type="submit">${t('save')}</button><button type="button" data-act="dlgClose">${t('cancel')}</button><button type="button" class="danger" data-act="ckDel" data-id="${esc(c.id)}">${t('delete')}</button></div>`}
-let dlgCtx=null;
-function openDlg(kind,obj){dlgCtx={kind,id:obj&&obj.id};const f=$('dform');f.innerHTML=kind==='med'?medForm(obj):ckForm(obj);$('dlg').showModal()}
+let dlgCtx=null,dlgPhoto='',openStop=null;
+function photoPick(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);dlgPhoto=c.toDataURL('image/jpeg',.72);const p=$('ph');p.src=dlgPhoto;p.style.display=''};im.onerror=()=>toast(t('bad_file'));im.src=r.result};r.readAsDataURL(f)}
+function openDlg(kind,obj){dlgCtx={kind,id:obj&&obj.id};const f=$('dform');dlgPhoto=obj&&obj.photo||'';f.innerHTML=kind==='med'?medForm(obj):ckForm(obj);const fp=$('f-photo');if(fp)fp.onchange=photoPick;$('dlg').showModal()}
 $('dform').addEventListener('submit',e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));
  if(dlgCtx.kind==='med'){const m=S.meds.find(x=>x.id===dlgCtx.id)||{id:uid(),start:today()};
-  Object.assign(m,{name:fd.name.trim(),dose:fd.dose,freq:fd.freq,times:Math.max(1,+fd.times||1),perDose:Math.max(1,+fd.perDose||1),stock:Math.max(0,+fd.stock||0),pharmacy:fd.pharmacy,phone:fd.phone,rx:fd.rx,notes:fd.notes,critical:!!fd.critical});
+  Object.assign(m,{name:fd.name.trim(),dose:fd.dose,freq:fd.freq,times:Math.max(1,+fd.times||1),perDose:Math.max(1,+fd.perDose||1),stock:Math.max(0,+fd.stock||0),pharmacy:fd.pharmacy,phone:fd.phone,rx:fd.rx,notes:fd.notes,critical:!!fd.critical,purpose:(fd.purpose||'').trim(),prescriber:(fd.prescriber||'').trim(),looks:(fd.looks||'').trim(),start:fd.start||m.start||today(),photo:dlgPhoto});
   if(!S.meds.includes(m))S.meds.push(m)}
  else{const c=S.checkups.find(x=>x.id===dlgCtx.id);const iv=Math.max(1,+fd.interval||12);
   Object.assign(c,{title:fd.title.trim(),interval:iv,last:fd.last,appt:fd.appt,before:fd.before,after:fd.after,next:fd.next||(fd.last?addMonths(fd.last,iv):today())})}
@@ -323,6 +342,8 @@ function restore(e){const f=e.target.files[0];if(!f)return;const r=new FileReade
 function reportLines(lang){const R=rdata(),L=(k,v)=>tl(lang,k,v),out=[];
  out.push(['h','Cuidi Note: '+L('sum_title')],['p',`${L('period')}: ${fmt(R.st,lang)} – ${fmt(R.td,lang)} · ${L('created')} ${fmt(R.td,lang)}`]);
  out.push(['p',`${L('entries')}: ${R.L.length} · ${L('avg_sev')}: ${R.avg} · ${L('max_sev')}: ${R.max}`]);
+ out.push(['s',L('current_meds')]);const onM=S.meds.filter(active);onM.length?onM.forEach(m=>{const[a,b]=medLine(m,lang);out.push(['p',`${a}: ${b}`])}):out.push(['p',L('none')]);
+ const offM=S.meds.filter(m=>m.stopped);if(offM.length){out.push(['s',L('past_meds')]);offM.forEach(m=>out.push(['p',`${m.name} ${m.dose||''}: ${L('stopped_on',{d:fmt(m.stopped,lang)})}${m.stopReason?' · '+m.stopReason:''}`]))}
  out.push(['s',L('sym_freq')]);R.sym.length?R.sym.forEach(([k,n])=>out.push(['bar',lab(lang,'sym_',k),n,R.sym[0][1],L('times_n',{n})])):out.push(['p',L('none')]);
  out.push(['s',L('sev_time')],['spark',R.daily]);
  out.push(['s',L('adherence')]);R.adh.forEach(a=>a.prn!=null?out.push(['p',`${a.m.name} ${a.m.dose}: ${L('prn_used',{n:a.prn})}`]):out.push(['bar',`${a.m.name} ${a.m.dose}`,a.pct,100,`${a.pct}% (${L('doses_of',{a:a.taken,b:a.exp})})`]));
@@ -383,6 +404,12 @@ const A={
  backup:()=>saveFile(`Cuidi Note backup ${today()}.json`,JSON.stringify(S,null,1)),
  erase:()=>{eraseAsk=true;render()},eraseNo:()=>{eraseAsk=false;render()},
  eraseYes:()=>{const l=S.lang;eraseAsk=false;S=blank(l);try{localStorage.removeItem(KEY)}catch(e){}commit();toast(t('erased'))},
+ stopOpen:b=>{openStop=openStop===b.dataset.id?null:b.dataset.id;render();const i=$('stopWhy');if(i)i.focus()},
+ stopSave:b=>{const m=find(S.meds,b.dataset.id);m.stopped=today();m.stopReason=($('stopWhy').value||'').trim();openStop=null;commit()},
+ restart:b=>{const m=find(S.meds,b.dataset.id);delete m.stopped;delete m.stopReason;commit()},
+ bigList:()=>{S.bigList=!S.bigList;commit()},
+ copyList:()=>{const txt=S.meds.filter(active).map(m=>{const[a,b]=medLine(m,S.lang);return`${a}\n  ${b}`}).join('\n');navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>toast(t('no_dl')))},
+ phDel:()=>{dlgPhoto='';const p=$('ph');if(p){p.removeAttribute('src');p.style.display='none'}},
  clearSample:()=>{S=blank(S.lang);commit()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='A')return;const f=A[b.dataset.act];if(f)f(b)});
