@@ -1,35 +1,42 @@
 # Cuidi Note
 
-A calm, bilingual (English / Español) health companion that runs entirely in the browser. Phase 1 MVP.
+A calm, bilingual (English / Español) personal care notebook. Phase 1 MVP.
 
 ## Features
 
-- **Today:** one-tap check-offs for daily, weekly and as-needed (PRN) medications; pill inventory counts down as doses are logged, with tiered refill alerts (7 days: request refill, 3 days: pick up).
-- **Medicines:** a clear list of everything you take, so nobody has to remember names: what each one is for, strength, how often, instructions, what the pill looks like, an optional photo, prescriber, start date, pharmacy and Rx number. Name suggestions as you type, a larger-text mode to show at the pharmacy, copy-as-text, and a "stopped" history with the date and reason. The current and stopped lists are included in the doctor visit report.
-- **Journal:** quick symptom log with a 1–10 severity scale, mood, symptom chips (plus custom ones), context tags (sleep, stress, weather…) and an optional note.
-- **Check-ups:** templates for physical, bloodwork, dental, vision, mental health and specialist visits, with a gentle nudge 30 days before each one is due, snooze, and before/after visit notes.
-- **Calendar sync:** `.ics` export (Apple Calendar, Outlook, Android) with a 1-day alert, plus Google Calendar template links. No API keys or OAuth.
-- **Doctor visit summary:** 30/60/90-day report covering symptom frequency, a severity chart, medication adherence and a "Questions to ask" checklist. Downloads as a PDF in English or Spanish, or copies as text.
-- **Privacy & data:** local-first storage (`localStorage`). Nothing is sent to a server. JSON backup and restore, plus erase-all.
-- **Anti-shame design:** no streaks or red badges, and supportive wording throughout.
+- **Today:** Log or undo scheduled daily/weekly and as-needed doses, see recorded inventory and adjustable refill reminders, and see upcoming check-ups. Refill estimates are based on recorded inventory, not medical instructions.
+- **Medicines:** Search by name, strength or purpose, keep a current and stopped medicine list, add instructions, prescriber, prescription number, pharmacy, pill appearance and optional compressed photo, and copy or show the list with larger text.
+- **Journal:** Quick symptom and mood log, 1–10 severity, context tags, custom symptoms and notes. Draft notes survive selection changes while the page is open.
+- **Check-ups:** Choose a preventive care template or a custom check-up, record due dates, appointments and notes, mark visits complete, and snooze.
+- **Calendar exports:** Download an iCalendar file with the title and details, or explicitly open Google Calendar with a generic reminder containing the date/time. Neither option is continuous synchronization; appointments default to one hour for timed exports.
+- **Doctor visit summary:** 30/60/90-day report, symptom counts, severity chart, logged-dose estimates, current and stopped medicines, inventory, mood/context, and a question checklist. Export by browser **Print / Save as PDF** or copy as text in English or Spanish.
+- **Privacy & data:** Local browser storage, readable JSON backup/validated restore, and confirmed erase. New workspaces start empty; fictional sample data is opt-in.
+- **Accessibility:** Mobile bottom navigation, desktop side navigation, scalable severity controls, focus indicators, keyboard skip link, language switch and system/light/dark display themes.
 
 ## Run it
 
-It's a single static file with no build step.
+No build, external fonts, CDN scripts, account, analytics, or backend is required.
 
-- **Locally:** open `index.html` in a browser.
-- **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / root. It also works on Netlify or Vercel as a static site.
+- Open index.html from a checked-out copy of the repository, keeping the assets directory beside it. For consistent browser storage on a stable origin, prefer a static web server:
+  - python3 -m http.server 8000
+  - Open http://localhost:8000
+- GitHub Pages: Settings → Pages → Deploy from branch → main / root.
 
-Loads Nunito from Google Fonts and jsPDF 2.5.1 from cdnjs (only when a PDF is requested).
+## Data and privacy
 
-## Data model (localStorage key `cuidi-note-v1`)
+The existing localStorage key cuidi-note-v1 is retained. The record model still uses meds, doses, logs, checkups, questions, custom, lang, rlang and range; theme, refillDays and stockDelta are additive. Old records without refillDays use seven days. Old dose logs without stockDelta retain the original undo behavior because the original deducted amount is not known.
 
-`meds`, `doses`, `logs`, `checkups`, `questions`, `custom` (custom symptoms), plus `lang`, `rlang` (report language) and `range`.
+Browser-local storage is **not encrypted by Cuidi Note** and is not a guaranteed backup. Anyone with access to the browser profile may be able to read it. Data can be lost if browser storage is cleared, disabled, or full. Do not share backups or calendar files without checking their contents. The user initiates any Google Calendar interaction, which uses a generic event title rather than medicine names, doctor names or notes.
+
+This is not an emergency alert system, medication administration record, clinical decision support tool, or medical advice. Follow clinician or pharmacist directions. Logged-dose estimates use the current schedule and known start/stop dates; they are not proof of adherence.
+
+## Development and checks
+
+- node --test tests/smoke.cjs — dependency-free logic tests using a minimal simulated DOM.
+- See AUDIT.md for findings, architectural choices, and the pre-release real-browser checklist.
 
 ## Roadmap
 
-- **Phase 2:** Care Circles (Full, Accountability Buddy, Emergency View) with end-to-end encrypted sync (Supabase or Firebase free tier); shared family calendar.
-- **Phase 3:** voice-note summarization, trend spotting, Apple Health and Google Fit.
-- Next refactor: move EN/ES strings into `en.json` / `es.json`, then port to React + Tailwind as a PWA.
-
-*Cuidi Note is a personal tracking tool, not medical advice.*
+- Phase 2: Care Circles with explicitly designed identity, authorization, encryption and consent; family calendar sharing.
+- Phase 3: Voice-note summarization, trend spotting, and optional health integrations only after a separate privacy/security review.
+- Future refactor: extract translations and state modules, then evaluate a proper installable offline PWA.
